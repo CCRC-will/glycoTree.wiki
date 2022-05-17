@@ -2,5 +2,5 @@ The focus of the GlyGen Sandbox is to explore new ways to infer biologically rel
 
 ## History
 
-## old stuff
-### new stuff
+## 
+### 
