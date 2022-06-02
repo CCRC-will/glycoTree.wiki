@@ -22,7 +22,7 @@ Response of the web-service is a JSON object with the mapping information to the
    "glytoucan_ac":"undetermined",
    "temp_id":"NTEMP9892a61",
    "rule_violations":{
-      "1":{
+      {
          "rule_id":1,
          "instance":1,
          "focus":"N7",
@@ -39,7 +39,7 @@ Response of the web-service is a JSON object with the mapping information to the
          "assertion":"transfer of residue N7 (&beta;-D-GlcpNAc) by Q812F8 in Mus musculus requires residue N2 (&beta;-D-GlcpNAc)"
       },
       ...
-   },
+   ],
    "caveats":[
       {
          "msg":"One or more residues in NTEMP9892a61 is abiotic. Thus, NTEMP9892a61 is itself abiotic (e.g., chemically synthesized or mis-characterized):residue N201 (&alpha;-D-Fucp) has an abiotic absolute configuration"
