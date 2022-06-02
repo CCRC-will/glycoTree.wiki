@@ -1,6 +1,13 @@
 this page provides the documentation of the Sandbox checker API. The purpose for this API is to provide a machine readable interface to match glycan structures with one of the GlycoTrees and provide caveats that may point to structural errors. The API can be used to check glycan structures before submitting them to databases.
 
-## Service request
+**Content**
+* [Service invocation](#service-invocation)
+* [Response](#response)
+  * [Rule violations](#rule-violations)
+  * [Residue mapping](#residue-mapping)
+  * [Errors](#errors)
+
+## Service invocation
 **Supported HTTP request method**: GET
 
 **Base URL**: https://glygen.ccrc.uga.edu/sandbox/api/checkers.php
@@ -68,9 +75,9 @@ Response of the web-service is a JSON object with the mapping information to the
 ```
 * _glytoucan_ac_: GlyTouCan accession of the submitted glycan. If the accession is not known it will be "undetermined"
 * _temp_id_: Temporary ID for the glycan assigned by the system. Used for debug purposes only. 
-* _rule_violoations_: A list of enzymatic rules that this structures violates. The rules format will be explained [below](#Rule violations).
+* _rule_violoations_: A list of enzymatic rules that this structures violates. The rules format will be explained [below](#rule-violations).
 * _caveats_: A list of human readable messages describing the problems of the structure caused by the rules violation.
-* _residues_: A list of residues of the structures and their mapping to the GlycoTree. The residues will be explained [below](#Residue mapping).
+* _residues_: A list of residues of the structures and their mapping to the GlycoTree. The residues will be explained [below](#residue-mapping).
 
 ### Rule violations
 The rule violation section of the JSON describes the rules that the submitted structure did not match.
@@ -137,3 +144,34 @@ The _residue_ section shows the mapping of the glycan residues to the selected G
 ```
 * _residue_id_: Will be using the numerical GlycoCT index instead of the alphanumerical residue_id from GlycoTree.
 * _glycotree_: The GlycoTree name will be set to "none".
+
+### Errors
+If an error occurs there will a an _error_ list added to the top level of the JSON:
+```
+{
+    ...
+    "error": [
+        {
+            "type": "input error",
+            "message": "GlycoCT is absent"
+        },
+        {
+            "type": "input error",
+            "message": "glycan type (X) is not supported"
+        },
+        {
+            "type": "decoding error",
+            "message": "GlycoCT could not be decoded"
+        }
+    ]	
+```
+Each error object consists of an error type (_type_) and a human readable message. The error types are:
+
+**input error**
+For missing or invalid data in the web service all:
+* No GlycoCT was submitted ("GlycoCT is absent")
+* No GlycoTree type was submitted ("glycan type () is absent")
+* Invalid GlycoTree type was submitted ("glycan type (...) is not supported")
+
+**decoding error**
+Error if the GlycoCT is invalid or contains errors.
