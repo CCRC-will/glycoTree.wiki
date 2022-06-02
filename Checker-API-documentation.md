@@ -59,6 +59,7 @@ Response of the web-service is a JSON object with the mapping information to the
          "glycoct_index":"1",
          "residue_name":"N-glycan_core_D-GlcNAc_A",
          "notes":"validated by Qrator",
+         "glycotree": "N-glycan",
          "enzymes":null
       }
       ...
@@ -67,9 +68,9 @@ Response of the web-service is a JSON object with the mapping information to the
 ```
 * _glytoucan_ac_: GlyTouCan accession of the submitted glycan. If the accession is not known it will be "undetermined"
 * _temp_id_: Temporary ID for the glycan assigned by the system. Used for debug purposes only. 
-* _rule_violoations_: A list of enzymatic rules that this structures violates. The rules format will be explained below.
+* _rule_violoations_: A list of enzymatic rules that this structures violates. The rules format will be explained [below](#Rule violations).
 * _caveats_: A list of human readable messages describing the problems of the structure caused by the rules violation.
-* _residues_: A list of residues of the structures.
+* _residues_: A list of residues of the structures and their mapping to the GlycoTree. The residues will be explained [below](#Residue mapping).
 
 ### Rule violations
 The rule violation section of the JSON describes the rules that the submitted structure did not match.
@@ -94,3 +95,45 @@ The rule violation section of the JSON describes the rules that the submitted st
 * _rule_id_: ID of the rule type (e.g., rule that requires another residue to be added before a specific residue)
 * _instance_: ID of the rule instance 
 * _assertion_: Human readable text of the rule
+
+### Residue mapping
+The _residue_ section shows the mapping of the glycan residues to the selected GlycoTree. The section is an array of residue objects with the following structures:
+```
+        {
+            "residue_id": "N50",
+            "name": "Gal",
+            "anomer": "a",
+            "absolute": "D",
+            "ring": "p",
+            "parent_id": "N6",
+            "site": "3",
+            "form_name": "Galp",
+            "glycoct_index": "17",
+            "residue_name": "N-glycan_a-D-Galp_50",
+            "notes": "validated by Qrator",
+            "glycotree": "N-glycan",
+            "enzymes": null
+        }
+```
+* _residue_id_: GlycoTree internal residue ID. Can be used for linking.
+* _name_: IUPAC basetype name of the monosaccharide.
+* _anomer_: Anomeric configuration of the monosaccharide.
+* _absolute_: Absolute configuration of the monosaccharide.
+* _ring_: Ring configuration of the monosaccharide.
+* _parent_id_: Parent residue of the monosaccharide. Will be "0" for the root residue.
+* _site_: Linkage position at the parent residue.
+* _form_name_: Formal name of the residue (without absolute configuration and anomer)
+* _glycoct_index_: Residue ID in GlycoCT. Will not be present if residue can not be mapped. The index will be used as _residue_id_ instead.
+* _residue_name_: Name of the residue in GlycoTree. If the residue can not be mapped this property is absent.
+* _glycotree_: Name of the GlycoTree the residue was mapped to.
+* _enzymes_: List of enzymes that can add the residue. If the _enz_ option in the webservice call is set to false the list will be _null_.
+
+**Please Note:** If a residue can not be mapped with the GlycoTree (e.g. incorrect anomer, ring, configuration, basetype, or linkage position at the parent) the following changed configuration will be used to indicate it:
+```
+        {
+            "residue_id": "1",
+            "glycotree": "none",
+        }
+```
+* _residue_id_: Will be using the numerical GlycoCT index instead of the alphanumerical residue_id from GlycoTree.
+* _glycotree_: The GlycoTree name will be set to "none".
