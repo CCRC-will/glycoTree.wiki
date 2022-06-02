@@ -1,4 +1,4 @@
-this page provides the documentation of the Sandbox checker API. The purpose for this API is to provide a machine readable interface to match glycan structures with one of the GlycoTrees and provide caveats that may point to structural errors. The API can be used to check glycan structures before submitting them to databases.
+This page provides the documentation of the Sandbox checker API. The purpose for this API is to provide a machine readable interface to match glycan structures with one of the GlycoTrees and provide caveats that may point to structural errors. The API can be used to check glycan structures before submitting them to databases. A [public webpage for testing](https://glygen.ccrc.uga.edu/sandbox/api/checkers.html) the webservice is available. 
 
 **Content**
 * [Service invocation](#service-invocation)
