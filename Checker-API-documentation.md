@@ -116,10 +116,10 @@ The _residue_ section shows the mapping of the glycan residues to the selected G
         }
 ```
 * _residue_id_: GlycoTree internal residue ID. Can be used for linking.
-* _name_: IUPAC basetype name of the monosaccharide.
-* _anomer_: Anomeric configuration of the monosaccharide.
+* _name_: IUPAC basetype name of the monosaccharide. Or superclass if no basetype is defined.
+* _anomer_: Anomeric configuration of the monosaccharide. "x" for unknown anomer and "o" for open ring sugars.
 * _absolute_: Absolute configuration of the monosaccharide.
-* _ring_: Ring configuration of the monosaccharide.
+* _ring_: Ring configuration of the monosaccharide. "x" for unknown ring size and "ol" for open ring sugars.
 * _parent_id_: Parent residue of the monosaccharide. Will be "0" for the root residue.
 * _site_: Linkage position at the parent residue.
 * _form_name_: Formal name of the residue (without absolute configuration and anomer)
